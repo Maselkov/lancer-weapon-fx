@@ -1,6 +1,29 @@
 import { MODULE_ID } from "./consts.js";
 import { SETTING_DEBUG_IS_DEFAULT_MISS } from "./settings.js";
 
+const _resolveTokenLike = tokenLike => {
+    if (!tokenLike) return null;
+
+    if (tokenLike.center?.x != null && tokenLike.center?.y != null) return tokenLike;
+
+    const byIdOrActorId = id => {
+        if (!id) return null;
+        return canvas.tokens.get(id) || canvas.tokens.placeables.find(t => t.actor?.id === id) || null;
+    };
+
+    if (typeof tokenLike === "string") return byIdOrActorId(tokenLike);
+
+    return (
+        byIdOrActorId(tokenLike.id) ||
+        byIdOrActorId(tokenLike.tokenId) ||
+        byIdOrActorId(tokenLike.token?.id) ||
+        byIdOrActorId(tokenLike.document?.id) ||
+        byIdOrActorId(tokenLike.actorId) ||
+        byIdOrActorId(tokenLike.actor?.id) ||
+        null
+    );
+};
+
 export function euclideanDistance(point1, point2) {
     // Calculate the Euclidean distance between two points.
     const dx = point1.x - point2.x;
@@ -32,8 +55,11 @@ export function getUniquePoints(points) {
 }
 
 export function getMacroVariables(macro = null, token = null) {
-    const sourceTokenFallback = token ?? canvas.tokens.controlled[0] ?? game.combat?.current?.tokenId;
-    const targetsFallback = [...game.user.targets];
+    const sourceTokenFallback =
+        _resolveTokenLike(token) ||
+        _resolveTokenLike(canvas.tokens.controlled[0]) ||
+        _resolveTokenLike(game.combat?.current?.tokenId);
+    const targetsFallback = [...game.user.targets].map(_resolveTokenLike).filter(Boolean);
     const flowInfo = macro?.flags?.[MODULE_ID]?.flowInfo;
 
     if (!flowInfo) {
@@ -46,10 +72,17 @@ export function getMacroVariables(macro = null, token = null) {
         };
     }
 
-    const { sourceToken, targetTokens, targetsMissed } = flowInfo;
+    const sourceToken = _resolveTokenLike(flowInfo.sourceToken) || sourceTokenFallback;
+    const flowTargets = (flowInfo.targetTokens || []).map(_resolveTokenLike).filter(Boolean);
+    const targetTokens = flowTargets.length ? flowTargets : targetsFallback;
+    const targetsMissed =
+        flowInfo.targetsMissed instanceof Set
+            ? flowInfo.targetsMissed
+            : new Set(Array.isArray(flowInfo.targetsMissed) ? flowInfo.targetsMissed : []);
+
     return {
-        sourceToken: sourceToken || sourceTokenFallback,
-        targetTokens: targetTokens || targetsFallback,
+        sourceToken,
+        targetTokens,
         targetsMissed,
     };
 }

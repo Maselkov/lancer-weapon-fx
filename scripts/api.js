@@ -20,9 +20,19 @@ class ModuleApi {
     }
 
     static getTargetLocationsFromTokenGroup(targetTokens, numGroups) {
-        const targetPoints = targetTokens.map(token => {
-            return { x: token.center.x, y: token.center.y };
-        });
+        const targetPoints = (targetTokens || [])
+            .map(token => {
+                if (token?.center?.x != null && token?.center?.y != null) {
+                    return { x: token.center.x, y: token.center.y };
+                }
+                if (token?.x != null && token?.y != null) {
+                    return { x: token.x, y: token.y };
+                }
+                return null;
+            })
+            .filter(Boolean);
+
+        if (!targetPoints.length) return [];
 
         return LloydsAlgorithm.getCentroids(targetPoints, numGroups);
     }
