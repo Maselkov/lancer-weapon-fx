@@ -226,7 +226,7 @@ export class EffectManagerApp extends FormApplication {
         if (actorUuid == null) return null;
 
         // Fake a regex match
-        const lnk = await TextEditor._createContentLink([
+        const lnk = await foundry.applications.ux.TextEditor.implementation._createContentLink([
             `@UUID[${actorUuid}]`, // m0, full match
             "UUID", // m1, type
             actorUuid, // m2, target
@@ -390,10 +390,10 @@ export class EffectManagerApp extends FormApplication {
     }
 
     async _handleClick_import(evt) {
-        new Dialog(
+        new foundry.appv1.api.Dialog(
             {
                 title: game.i18n.localize(`${MODULE_ID}.effectManager.app.Import Custom Effects`),
-                content: await renderTemplate("templates/apps/import-data.html", {
+                content: await foundry.applications.handlebars.renderTemplate("templates/apps/import-data.hbs", {
                     hint1: game.i18n.localize(`${MODULE_ID}.effectManager.app.Import Custom Effects Hint 1`),
                     hint2: game.i18n.localize(`${MODULE_ID}.effectManager.app.Import Custom Effects Hint 2`),
                 }),
@@ -440,7 +440,7 @@ export class EffectManagerApp extends FormApplication {
     async _handleClick_startTour(evt) {
         const tour = game.tours.get(`${MODULE_ID}.${TOUR_ID}`);
         await tour.reset();
-        if (tour?.status !== Tour.STATUS.UNSTARTED) return;
+        if (tour?.status !== foundry.nue.Tour.STATUS.UNSTARTED) return;
         tour.start();
     }
 
@@ -590,7 +590,7 @@ export class EffectManagerApp extends FormApplication {
     async _onDrop(evt) {
         evt.stopPropagation();
 
-        const data = TextEditor.getDragEventData(evt);
+        const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(evt);
 
         if (data.lancerType) return this._onDrop_lancerFlow({ evt, data });
 

@@ -16,7 +16,7 @@
     "version": "2.4.0",
     "compatibility": {
         "minimum": 13,
-        "verified": "13"
+        "verified": "14"
     },
     "url": "https://github.com/Z3nner/lancer-weapon-fx",
     "manifest": "https://github.com/Z3nner/lancer-weapon-fx/releases/latest/download/module.json",

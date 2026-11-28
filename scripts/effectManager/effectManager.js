@@ -27,20 +27,22 @@ export const bindHooks = () => {
         });
 
         // Register Handlebars partials
-        loadTemplates({
-            [`${MODULE_ID}.effect-manager-effect-row`]: `modules/${MODULE_ID}/templates/effectManager/partial/effect-row.hbs`,
-            [`${MODULE_ID}.effect-manager-folder-row`]: `modules/${MODULE_ID}/templates/effectManager/partial/folder-row.hbs`,
-        }).then(null);
+        foundry.applications.handlebars
+            .loadTemplates({
+                [`${MODULE_ID}.effect-manager-effect-row`]: `modules/${MODULE_ID}/templates/effectManager/partial/effect-row.hbs`,
+                [`${MODULE_ID}.effect-manager-folder-row`]: `modules/${MODULE_ID}/templates/effectManager/partial/folder-row.hbs`,
+            })
+            .then(null);
 
         // Register Tour
-        Tour.fromJSON(`modules/${MODULE_ID}/tours/effect-manager.json`).then(tour =>
+        foundry.nue.Tour.fromJSON(`modules/${MODULE_ID}/tours/effect-manager.json`).then(tour =>
             game.tours.register(MODULE_ID, TOUR_ID, tour),
         );
 
         // Show the tour when opening the manager for the first time
         Hooks.on("renderEffectManagerApp", async () => {
             const tour = game.tours.get(`${MODULE_ID}.${TOUR_ID}`);
-            if (tour?.status !== Tour.STATUS.UNSTARTED) return;
+            if (tour?.status !== foundry.nue.Tour.STATUS.UNSTARTED) return;
 
             await tour.start();
 

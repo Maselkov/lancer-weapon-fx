@@ -24,6 +24,12 @@ export function getTokenByIdOrActorId(id) {
 export async function processFlowInfo(flowInfo) {
     const { macroUuid, sourceToken } = flowInfo;
     if (macroUuid == null) return;
+    // Effects attach to the acting token; with none on the canvas (e.g. a check rolled from a
+    // sheet) there is nothing to play them on
+    if (!sourceToken) {
+        console.log("Lancer Weapon FX | No source token on the canvas, skipping the effect.");
+        return;
+    }
 
     const macro = await fromUuid(macroUuid);
     if (!macro) {
