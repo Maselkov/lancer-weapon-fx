@@ -1,5 +1,10 @@
 # lancer-weapon-fx
 ## Weapon visual and sound effects for use primarily with the Lancer TTRPG system on Foundry.
+
+> **Foundry v14 fork.** This fork of [Z3nner/lancer-weapon-fx](https://github.com/Z3nner/lancer-weapon-fx) adds
+> Foundry VTT v14 support, tested with the [Lancer v14 fork](https://github.com/Maselkov/foundryvtt-lancer). Manifest URL:
+> `https://github.com/Maselkov/lancer-weapon-fx/releases/latest/download/module.json`
+
 This module requires Sequencer and either the free or patreon version of JB2A.  Sequencer provides a simple and intuitive API for creating cool special effects, and JB2A provides a library of effects for Sequencer to use.
 
 A few macros within the manual effects compendium, not linked to any items, require Warpgate to run.
