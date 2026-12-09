@@ -13,14 +13,14 @@
             "name": "cirrahn"
         }
     ],
-    "version": "2.4.0",
+    "version": "2.4.1",
     "compatibility": {
         "minimum": 13,
         "verified": "14"
     },
     "url": "https://github.com/Maselkov/lancer-weapon-fx",
     "manifest": "https://github.com/Maselkov/lancer-weapon-fx/releases/latest/download/module.json",
-    "download": "https://github.com/Maselkov/lancer-weapon-fx/releases/download/2.4.0/module.zip",
+    "download": "https://github.com/Maselkov/lancer-weapon-fx/releases/download/2.4.1/module.zip",
     "relationships": {
         "systems": [
             {
